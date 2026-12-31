@@ -3,9 +3,6 @@
 <html lang="en" class="" style="height: auto;">
  <?php require_once('inc/header.php') ?>
 <body class="hold-transition login-page">
-  <script>
-    start_loader()
-  </script>
   <style>
     body{
       background-image: url("<?php echo validate_image($_settings->info('cover')) ?>");
@@ -67,8 +64,6 @@
 </div>
 <!-- /.login-box -->
 
-<!-- jQuery -->
-<script src="<?php echo base_url ?>plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="<?php echo base_url ?>plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- AdminLTE App -->

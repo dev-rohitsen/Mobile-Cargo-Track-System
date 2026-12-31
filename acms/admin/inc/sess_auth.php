@@ -9,11 +9,19 @@ $link .= "://";
 $link .= $_SERVER['HTTP_HOST']; 
 $link .= $_SERVER['REQUEST_URI'];
 if(!isset($_SESSION['userdata']) && !strpos($link, 'login.php')){
-	header('Location: ' . base_url . 'admin/login.php');
+	if(!headers_sent()){
+		header('Location: ' . base_url . 'admin/login.php');
+	}else{
+		echo '<script>location.href="' . base_url . 'admin/login.php";</script>';
+	}
 	exit;
 }
 if(isset($_SESSION['userdata']) && strpos($link, 'login.php')){
-	header('Location: ' . base_url . 'admin/index.php');
+	if(!headers_sent()){
+		header('Location: ' . base_url . 'admin/index.php');
+	}else{
+		echo '<script>location.href="' . base_url . 'admin/index.php";</script>';
+	}
 	exit;
 }
 $module = array('','admin','faculty','student');
