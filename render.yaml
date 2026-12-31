@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mobile-cargo-track-system
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: CF_ACCOUNT_ID
+        value: d5268a76d193e49075d78b9d5c7af788
+      - key: CF_DATABASE_ID
+        value: 64725364-0ad4-4b9e-8837-709917d96128
+      - key: CF_DATABASE_NAME
+        value: acms
+      - key: CF_API_TOKEN
+        sync: false
